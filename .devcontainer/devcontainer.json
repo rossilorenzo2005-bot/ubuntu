@@ -1,1 +1,19 @@
-
+{
+  "name": "Ubuntu 24.04 - Esame ROS2 Jazzy (Simulato)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.autoSave": "off",
+        "editor.tabSize": 2
+      }
+    }
+  }
+}
