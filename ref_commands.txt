@@ -1,0 +1,70 @@
+nano .bashrc
+
+# .bashrc
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+. /etc/bashrc
+fi
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]
+then
+PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
+# User specific aliases and functions
+source /opt/ros/jazzy/setup.bash
+ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+
+env |grep ROS
+
+##############################################################################
+
+
+
+
+
+source install/setup.bash
+source /opt/ros/jazzy/setup.bash
+
+ros2 pkg create --build-type ament_cmake <package_name>
+colcon build
+ros2 launch packagename file.launch.py
+ros2 run rviz2 rviz2
+gz sim --render-engine ogre
+
+ros2 run rqt_joint_trajectory_controller rqt_joint_trajectory_controller
+ros2 run tf2_ros tf2_echo base_link link1
+
+## python node ##
+ros2 pkg create --build-type ament_python <python_package_name>
+colcon build --packages-select my_package
+ros2 run my_package my_node
+
+#usefull settings ##
+install(DIRECTORY
+  urdf
+  meshes
+  launch
+  config
+  worlds
+  DESTINATION share/${PROJECT_NAME}
+)
+
+#matrice omogenea - compilare con dati resituiti dal calcolo della posa# 
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+
+- Translation: [0.298, 0.458, 0.816]
+- Rotation: in Quaternion [-0.719, 0.095, -0.349, 0.593]
+- Rotation: in RPY (radian) [-1.628, -0.401, -0.641]
+- Rotation: in RPY (degree) [-93.267, -22.965, -36.722]
+- Matrix:
+  0.738  0.278  0.615  0.298
+ -0.551 -0.279  0.787  0.458
+  0.390 -0.919 -0.052  0.816
+  0.000  0.000  0.000  1.000
+
